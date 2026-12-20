@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#04050a" />
+  <title>YOKEL — 一片手工搭建的数字原野</title>
+  <meta name="description" content="Yokel 的数字原野。服务像作物一样在容器里生长，小羊负责慢慢来，小猫负责好奇。" />
+  <link rel="canonical" href="https://yokel.pro/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yokel.pro/" />
+  <meta property="og:title" content="YOKEL — 一片手工搭建的数字原野" />
+  <meta property="og:description" content="小羊负责慢慢来，小猫负责好奇。" />
+  <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-chapter="0">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="atmos" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"><i></i></div>
+  <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
+  <div class="intro-word" aria-hidden="true">INTRODUCING</div>
+  <div class="cursor" aria-hidden="true"><i></i></div>
+  <div class="fx" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <a class="brand" href="./" aria-label="yokel.pro 首页">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6l10 12 10-12M16 18v8" /></svg>
+      <span>yokel<em>.pro</em></span>
+    </a>
+    <div class="hud-meta">
+      <span class="rec"><i></i>LIVE</span>
+      <span class="timecode">00:00:00:00</span>
+      <span class="chapter-label">CH.00 — INTRO</span>
+      <button class="sound" type="button" aria-pressed="false">SOUND <b>OFF</b></button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="章节">
+    <button data-go="0"><span>开场</span></button>
+    <button data-go="1"><span>原野</span></button>
+    <button data-go="2"><span>小羊</span></button>
+    <button data-go="3"><span>小猫</span></button>
+    <button data-go="4"><span>夜空</span></button>
+  </nav>
+
+  <p class="hud hud-hint">点击 · 冲击波<span>按住 · 聚集星尘</span></p>
+
+  <main>
+    <section class="chapter intro" data-chapter="0" id="intro">
+      <h1 class="sr-only">YOKEL</h1>
+      <div class="hero-sub">
+        <p class="zh">一片手工搭建的数字原野</p>
+        <p class="en">A HAND-BUILT DIGITAL COUNTRYSIDE · EST. 2026</p>
+      </div>
+      <a class="scroll-cue" href="#field"><span>向下滚动，走进原野</span><i></i></a>
+    </section>
+
+    <section class="chapter left" data-chapter="1" id="field">
+      <div class="copy">
+        <p class="kicker"><b>01</b>原野 / THE FIELD</p>
+        <h2>每个服务，<br />都是一株作物。</h2>
+        <p class="body">它们在容器里安静生长，只通过一扇网关见人。没有裸露的端口，只有一条条清楚的小路，每条通向一个服务。</p>
+        <ul class="chips"><li>CONTAINERS</li><li>ONE GATEWAY</li><li>HTTPS EVERYWHERE</li></ul>
+      </div>
+    </section>
+
+    <section class="chapter left" data-chapter="2" id="lamb">
+      <div class="copy">
+        <p class="kicker"><b>02</b>小羊 / THE LAMB</p>
+        <h2>小羊负责<br />慢慢来。</h2>
+        <p class="body">不追风口，不赶时间。羊毛一簇一簇长出来，代码一行一行写下去——慢一点，但每一步都踩得实。</p>
+        <p class="hint"><span class="desk">→ </span>点一下小羊</p>
+      </div>
+    </section>
+
+    <section class="chapter right" data-chapter="3" id="cat">
+      <div class="copy">
+        <p class="kicker"><b>03</b>小猫 / THE CAT</p>
+        <h2>小猫负责<br />好奇。</h2>
+        <p class="body">盯住每一行异常日志，扑向每一个没见过的问题。顺便一提，它现在正盯着你的鼠标。</p>
+        <p class="hint"><span class="desk">← 晃一晃鼠标 · </span>点一下它</p>
+      </div>
+    </section>
+
+    <section class="chapter finale" data-chapter="4" id="night">
+      <div class="copy">
+        <p class="kicker"><b>04</b>夜空 / AFTER DARK</p>
+        <h2>灯一直亮着。</h2>
+        <p class="body">原野还在生长。欢迎常来坐坐，看看小羊和小猫最近又在忙什么。</p>
+        <p class="hint">按住屏幕，召唤星尘</p>
+      </div>
+      <footer class="foot">
+        <span>© 2026 Yokel · yokel.pro</span>
+        <span>容器构建 · APISIX 网关 · 用心浇灌</span>
+      </footer>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">这片原野需要 JavaScript 才能亮起来。</p></noscript>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

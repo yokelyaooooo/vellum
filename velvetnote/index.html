@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VelvetNote — A whisper-quiet, local-first Notion x ChatGPT workspace and block canvas with zero sign-up.">
+  <meta name="theme-color" content="#ffffff">
+  <title>VelvetNote — Quiet Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23202123'/%3E%3Cpath d='M16 7.5 18.2 13.8 24.5 16 18.2 18.2 16 24.5 13.8 18.2 7.5 16 13.8 13.8Z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles/velvetnote.css">
+</head>
+<body>
+  <div class="vn-shell" id="app-shell">
+    <!-- Whisper-grey collapsible sidebar -->
+    <aside class="vn-sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="vn-sidebar-top">
+        <button type="button" class="vn-brand" id="brand-home" title="Go to Welcome page">
+          <span class="vn-brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5Z"/>
+            </svg>
+          </span>
+          <span class="vn-brand-name">VelvetNote</span>
+          <span class="vn-brand-pill">Local</span>
+        </button>
+        <button type="button" class="vn-icon-btn vn-sidebar-collapse" id="btn-collapse-sidebar" title="Hide sidebar (Ctrl+\)" aria-label="Hide sidebar"></button>
+      </div>
+
+      <button type="button" class="vn-sidebar-search" id="btn-open-palette-sidebar" aria-label="Search pages and commands">
+        <span class="vn-sidebar-search-left" id="sidebar-search-label"></span>
+        <kbd class="vn-kbd" id="sidebar-kbd">Ctrl K</kbd>
+      </button>
+
+      <nav class="vn-sidebar-scroll" id="sidebar-nav" aria-label="Pages"></nav>
+
+      <div class="vn-sidebar-footer">
+        <button type="button" class="vn-sidebar-action" id="btn-new-page-footer"></button>
+        <div class="vn-sidebar-meta">
+          <span class="vn-local-dot" aria-hidden="true"></span>
+          <span>Saved locally</span>
+          <span class="vn-meta-sep">·</span>
+          <button type="button" class="vn-text-link" id="btn-import-md-sidebar">Import .md</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile backdrop -->
+    <div class="vn-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Main editor viewport -->
+    <div class="vn-main">
+      <!-- Frosted translucent top bar -->
+      <header class="vn-topbar" id="topbar">
+        <div class="vn-topbar-left">
+          <button type="button" class="vn-icon-btn" id="btn-open-sidebar" title="Show sidebar (Ctrl+\)" aria-label="Show sidebar" hidden></button>
+          <div class="vn-breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></div>
+        </div>
+
+        <div class="vn-topbar-right">
+          <div class="vn-topbar-group">
+            <button type="button" class="vn-icon-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo"></button>
+            <button type="button" class="vn-icon-btn" id="btn-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"></button>
+          </div>
+
+          <div class="vn-font-segmented" id="font-switcher" role="group" aria-label="Page font style">
+            <button type="button" data-font="sans" title="Sans-serif">Sans</button>
+            <button type="button" data-font="serif" title="Serif">Serif</button>
+            <button type="button" data-font="mono" title="Monospace">Mono</button>
+          </div>
+
+          <button type="button" class="vn-icon-btn" id="btn-width-toggle" title="Toggle full width" aria-label="Toggle full width"></button>
+          <button type="button" class="vn-icon-btn" id="btn-fav-toggle" title="Favorite page" aria-label="Toggle favorite"></button>
+          <button type="button" class="vn-icon-btn" id="btn-theme-toggle" title="Toggle theme" aria-label="Toggle dark mode"></button>
+
+          <div class="vn-dropdown-anchor">
+            <button type="button" class="vn-top-pill" id="btn-export-menu" aria-haspopup="menu" aria-expanded="false">Export</button>
+            <div class="vn-popover vn-export-menu" id="export-menu" role="menu" hidden></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable editorial document canvas -->
+      <main class="vn-scroller" id="editor-scroller">
+        <article class="vn-doc" id="doc-root"></article>
+      </main>
+
+      <!-- Soft bottom fade behind floating composer -->
+      <div class="vn-composer-scrim" aria-hidden="true"></div>
+
+      <!-- ChatGPT-inspired floating Quick-Capture Composer -->
+      <div class="vn-composer-wrap" id="composer-wrap">
+        <form class="vn-composer" id="composer-form" autocomplete="off">
+          <div class="vn-composer-top">
+            <span class="vn-composer-cmd-badge" id="composer-cmd-badge" hidden></span>
+            <textarea
+              id="composer-input"
+              class="vn-composer-input"
+              rows="1"
+              placeholder="Capture a thought, or try /todo, /callout, /code, /kanban…"
+              aria-label="Quick capture composer"
+            ></textarea>
+            <button type="submit" class="vn-composer-send" id="composer-send" title="Add block (Enter)" aria-label="Add block to page"></button>
+          </div>
+          <div class="vn-composer-hints" id="composer-hints">
+            <button type="button" class="vn-hint-chip" data-prefix="/todo ">+ Todo</button>
+            <button type="button" class="vn-hint-chip" data-prefix="/callout ">+ Callout</button>
+            <button type="button" class="vn-hint-chip" data-prefix="/code js ">+ Code</button>
+            <button type="button" class="vn-hint-chip" data-prefix="/kanban ">+ Kanban</button>
+            <span class="vn-hint-spacer"></span>
+            <span class="vn-hint-meta">Enter to add · / for slash menu</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slash Command Popover -->
+  <div class="vn-slash-menu" id="slash-menu" role="listbox" aria-label="Insert block" hidden></div>
+
+  <!-- Cover Picker Popover -->
+  <div class="vn-popover vn-cover-popover" id="cover-popover" hidden></div>
+
+  <!-- Page Icon Picker Popover -->
+  <div class="vn-popover vn-icon-popover" id="icon-popover" hidden></div>
+
+  <!-- Spotlight Command Palette (Cmd+K / Ctrl+K) -->
+  <div class="vn-modal-backdrop" id="palette-backdrop" hidden>
+    <div class="vn-palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="vn-palette-search">
+        <span id="palette-search-icon"></span>
+        <input
+          type="text"
+          id="palette-input"
+          class="vn-palette-input"
+          placeholder="Jump to a page or run a command…"
+          autocomplete="off"
+          aria-label="Search pages and commands"
+        >
+        <kbd class="vn-kbd">Esc</kbd>
+      </div>
+      <div class="vn-palette-list" id="palette-list" role="listbox"></div>
+      <div class="vn-palette-footer">
+        <span><kbd>↑↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Select</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for Markdown import -->
+  <input type="file" id="md-file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+
+  <!-- Subtle toast feedback -->
+  <div class="vn-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

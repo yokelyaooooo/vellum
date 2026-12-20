@@ -1,0 +1,16 @@
+name: home
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: home
+    restart: unless-stopped
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - sdnet
+
+networks:
+  sdnet:
+    external: true

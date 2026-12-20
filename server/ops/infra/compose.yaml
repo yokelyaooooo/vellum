@@ -1,0 +1,73 @@
+name: infra
+
+# Only APISIX publishes public ports. Every other service joins `sdnet`
+# without `ports:` and is exposed through an APISIX route.
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.29
+    container_name: etcd
+    restart: unless-stopped
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd:2379
+      - --listen-peer-urls=http://127.0.0.1:2380
+      - --initial-advertise-peer-urls=http://127.0.0.1:2380
+      - --initial-cluster=etcd=http://127.0.0.1:2380
+      - --auto-compaction-retention=1
+    volumes:
+      - /srv/isrvd/etcd:/etcd-data
+    networks: [sdnet]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  apisix:
+    image: apache/apisix:3.21.0-debian
+    container_name: apisix
+    restart: unless-stopped
+    depends_on:
+      etcd:
+        condition: service_healthy
+    environment:
+      APISIX_ADMIN_KEY: ${APISIX_ADMIN_KEY:?}
+    volumes:
+      - /srv/isrvd/apisix/config.yaml:/usr/local/apisix/conf/config.yaml:ro
+    ports:
+      - "0.0.0.0:80:9080"
+      - "0.0.0.0:443:9443"
+      - "127.0.0.1:9180:9180"
+    networks: [sdnet]
+
+  isrvd:
+    image: docker.cnb.cool/rehiy/isrvd:slim
+    container_name: isrvd
+    restart: unless-stopped
+    depends_on: [apisix]
+    volumes:
+      - /srv/isrvd:/data
+      # Same path as on the host, so compose bind mounts created by isrvd
+      # (server.rootDirectory=/srv/isrvd/) resolve on the Docker host.
+      - /srv/isrvd:/srv/isrvd
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [sdnet]
+
+  acme:
+    image: neilpang/acme.sh:latest
+    container_name: acme
+    restart: unless-stopped
+    command: daemon
+    volumes:
+      - /srv/isrvd/acme:/acme.sh
+      - ./acme/deploy-apisix.sh:/usr/local/bin/deploy-apisix.sh:ro
+      - ./secrets/apisix_admin_key:/run/secrets/apisix_admin_key:ro
+    networks: [sdnet]
+
+networks:
+  sdnet:
+    external: true

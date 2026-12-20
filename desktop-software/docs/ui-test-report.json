@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "demo files created on disk, ready checklist",
+    "search filters and empty results",
+    "external change detected and explicitly accepted",
+    "reference removal and undo preserve the original file",
+    "missing file and native dialog relink",
+    "collision repair; invalid filename keeps dialog open",
+    "real ZIP exported via native save dialog boundary and history persisted",
+    "existing export rejected without duplicate history",
+    "native save cancel creates no history",
+    "920px window, 125% zoom, keyboard shortcut/Escape and reduced motion",
+    "restart restores project, associations and export history",
+    "editing checklist and assigning a file changes actual export readiness",
+    "disk-backed File drag event resolves through webUtils/preload and imports actual bytes",
+    "65-file list, long Chinese/Latin names, scroll and no horizontal overflow"
+  ],
+  "screenshots": [
+    "01-welcome",
+    "02-ready",
+    "03-details",
+    "04-changed",
+    "05-missing",
+    "06-exported",
+    "07-narrow",
+    "08-zoom125",
+    "09-help",
+    "10-dense"
+  ],
+  "accessibility": [
+    {
+      "name": "welcome",
+      "violations": []
+    },
+    {
+      "name": "ready",
+      "violations": []
+    },
+    {
+      "name": "changed",
+      "violations": []
+    },
+    {
+      "name": "exported",
+      "violations": []
+    },
+    {
+      "name": "narrow",
+      "violations": []
+    },
+    {
+      "name": "dense",
+      "violations": []
+    }
+  ],
+  "consoleErrors": []
+}

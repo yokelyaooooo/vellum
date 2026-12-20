@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+  color: #1e293b;
+}
+
+main {
+  max-width: 560px;
+  padding: 40px 48px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+}
+
+h1 { margin-top: 0; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
+a { color: #2563eb; text-decoration: none; }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 — 这条小路还没开垦 · YOKEL</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("/assets/fonts/unbounded.woff2") format("woff2"); font-weight: 200 900; }
+    @font-face { font-family: "Martian Mono"; src: url("/assets/fonts/martian-mono.woff2") format("woff2"); font-weight: 300 600; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; text-align: center;
+      background: radial-gradient(ellipse at 50% 55%, #2a1704, #04050a 70%);
+      color: #f4efe6; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .code {
+      font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(96px, 22vw, 260px); line-height: 1;
+      color: transparent; -webkit-text-stroke: 1.5px rgba(255, 181, 71, 0.75);
+      text-shadow: 0 0 60px rgba(255, 181, 71, 0.25);
+    }
+    .lamb { font-size: 44px; display: inline-block; animation: hop 1.6s ease-in-out infinite; }
+    @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px) rotate(-6deg); } }
+    p { margin: 18px 0 0; color: rgba(244, 239, 230, 0.6); }
+    a {
+      display: inline-block; margin-top: 30px; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid rgba(255, 181, 71, 0.5); color: #ffb547; text-decoration: none;
+      font-family: "Martian Mono", monospace; font-size: 12px; letter-spacing: 0.16em;
+    }
+    a:hover { background: rgba(255, 181, 71, 0.1); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="code">404</div>
+    <div class="lamb" aria-hidden="true">🐑</div>
+    <p>这条小路还没开垦，只有一只迷路的小羊。</p>
+    <a href="/">← 回到原野</a>
+  </main>
+</body>
+</html>

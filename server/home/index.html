@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060918" />
+    <title>Yokel · 星落</title>
+    <meta name="description" content="Yokel 的个人星空。陪小羊和猫走过日食、极光与星环，找一找落下的星星。" />
+    <link rel="canonical" href="https://yokel.pro/" />
+    <link rel="icon" type="image/svg+xml" href="/_yokel/y.svg" />
+    <meta property="og:title" content="Yokel · 星落" />
+    <meta property="og:description" content="一只羊，一只猫，和一场可以亲手拨动的流星雨。" />
+    <meta property="og:url" content="https://yokel.pro/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://yokel.pro/_yokel/cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body data-mode="explore" data-scene="0">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 40 40">
+          <path d="M1 5h8.7L20 20.3l-4.4 6.5zM30.7 5H39L17.9 36H9.5z" fill="currentColor" />
+          <path d="M21.7 1c.5 5.1 1.8 6.4 6.3 7-4.5.6-5.8 1.9-6.3 7-.6-5.1-1.8-6.4-6.4-7 4.6-.6 5.8-1.9 6.4-7Z" fill="currentColor" />
+        </symbol>
+        <symbol id="play-mark" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M5.5 4.4a1.35 1.35 0 0 1 2.04-1.16l13.1 7.6a1.35 1.35 0 0 1 0 2.34l-13.1 7.6a1.35 1.35 0 0 1-2.04-1.17Z"/>
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="cross" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <filter id="moonlight" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" result="cool" values="
+            .11 .32 .21 0 0
+            .40 .50 .10 0 0
+            .35 .53 .38 0 0
+            0 0 0 1 0" />
+          <!-- Preserve the red scarf under the colder northern light. -->
+          <feColorMatrix in="SourceGraphic" result="scarf" values="
+            1 0 0 0 0
+            0 1 0 0 0
+            0 0 1 0 0
+            3 -7 0 1 -1" />
+          <feComposite in="scarf" in2="cool" operator="over" />
+        </filter>
+      </defs>
+    </svg>
+
+    <main id="stage" aria-label="星落，一部可交互的星空短片">
+      <div id="sky" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/eclipse-tall.webp" />
+          <img src="/_yokel/eclipse.webp" fetchpriority="high" alt="" />
+        </picture>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/aurora-tall.webp" />
+          <img src="/_yokel/aurora.webp" fetchpriority="low" alt="" />
+        </picture>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/orbit-tall.webp" />
+          <img src="/_yokel/orbit.webp" fetchpriority="low" alt="" />
+        </picture>
+        <canvas id="atmosphere"></canvas>
+      </div>
+      <div id="valley" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/valley-tall.webp" />
+          <img src="/_yokel/valley.webp" alt="" />
+        </picture>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/valley-night-tall.webp" />
+          <img src="/_yokel/valley-night.webp" fetchpriority="low" alt="" />
+        </picture>
+      </div>
+      <div id="bloom" aria-hidden="true"></div>
+      <button id="wish-area"><span>点亮一颗流星</span></button>
+      <div id="hill">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/ridge-tall.webp" />
+          <img src="/_yokel/ridge.webp" alt="" />
+        </picture>
+        <div id="travellers" role="group" aria-label="点亮旅伴的星座">
+          <button id="lamb" class="animal" type="button" aria-label="小羊座" aria-pressed="false">
+            <img src="/_yokel/lamb.webp" alt="" />
+          </button>
+          <button id="cat" class="animal" type="button" aria-label="小猫座" aria-pressed="false">
+            <img src="/_yokel/tail.webp" class="tail" alt="" />
+            <img src="/_yokel/cat.webp" alt="" />
+          </button>
+        </div>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/_yokel/grass-tall.webp" />
+          <img src="/_yokel/grass.webp" alt="" />
+        </picture>
+      </div>
+      <canvas id="stardust" aria-hidden="true"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="top">
+        <button id="home" aria-label="回到起点" title="回到起点">
+          <svg aria-hidden="true"><use href="#logo" /></svg>
+          <span>yokel.pro</span>
+        </button>
+        <div class="utilities">
+          <button id="sound" aria-pressed="false" aria-label="环境声音">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="sound-label">开启声音</span>
+          </button>
+          <span class="divider"></span>
+          <button id="about" aria-haspopup="dialog">关于我</button>
+          <button id="fullscreen" aria-label="进入全屏" title="进入全屏">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+              <path class="expand" d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5" />
+              <path class="collapse" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="title">
+        <h1 aria-label="Yokel">
+          <span class="sr-only">Yokel</span>
+          <svg class="wordmark" viewBox="0 0 633 104" fill="currentColor" aria-hidden="true">
+            <path d="M0 2h15l37 50L89 2h15L58 64v38H46V64Z" />
+            <path fill-rule="evenodd" d="M187 0a52 52 0 1 1 0 104 52 52 0 0 1 0-104m0 11.4a40.6 40.6 0 1 0 0 81.2 40.6 40.6 0 0 0 0-81.2" />
+            <path d="M284 2h12v53l57-53h16.9l-48.4 45.2L373 102h-16.6l-43.7-46.7L296 70.7V102h-12Z" />
+            <path d="M416 2h79v11.2h-67v33h61v11.2h-61v33.4h68V102h-80Z" />
+            <path d="M553 2h12v88.6h68V102h-80Z" />
+          </svg>
+        </h1>
+        <button id="play">
+          <svg aria-hidden="true"><use href="#play-mark" /></svg>
+          <span id="play-label">播放序章</span>
+          <span class="time">00:24</span>
+        </button>
+      </section>
+      <figure id="constellation" aria-live="polite" hidden>
+        <svg viewBox="0 0 240 154" aria-hidden="true"></svg>
+        <figcaption></figcaption>
+      </figure>
+      <p id="verse" aria-live="polite"></p>
+
+      <footer class="controls" aria-label="场景导航">
+        <div class="index">
+          <span id="number" aria-hidden="true">01</span>
+          <div class="tracks" role="group" aria-label="选择场景">
+            <button aria-label="日食" aria-current="true"></button>
+            <button aria-label="极光"></button>
+            <button aria-label="星环"></button>
+          </div>
+          <span id="chapter" aria-live="polite">日食</span>
+        </div>
+        <button id="explore">
+          <svg viewBox="0 0 18 26" class="mouse" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="15" height="23" rx="7.5" stroke="currentColor" stroke-width="1.4" fill="none" />
+            <rect class="wheel" x="8" y="6.5" width="2" height="5" rx="1" fill="currentColor" />
+          </svg>
+          <span>滚动换景</span>
+        </button>
+        <div class="arrows">
+          <button id="previous" class="circle" aria-label="上一幕"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+          <button id="next" class="circle" aria-label="下一幕"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+        </div>
+      </footer>
+      <div id="transport" role="group" aria-label="序章播放控制" hidden>
+        <button id="pause" aria-label="暂停">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+            <use href="#play-mark"/>
+          </svg>
+        </button>
+        <span id="elapsed" class="time">00:00</span>
+        <input id="seek" aria-label="播放进度" type="range" min="0" max="24" step="0.01" value="0" />
+        <span class="time">00:24</span>
+        <button id="exit" aria-label="退出播放"><svg aria-hidden="true"><use href="#cross" /></svg></button>
+      </div>
+      <div id="notice" role="status"></div>
+    </main>
+
+    <dialog id="note" aria-labelledby="greeting">
+      <button id="close-about" class="circle" aria-label="关闭关于我" autofocus><svg aria-hidden="true"><use href="#cross" /></svg></button>
+      <svg class="signature" aria-hidden="true"><use href="#logo" /></svg>
+      <h2 id="greeting">你好，我是 Yokel。</h2>
+      <p>我是软件工程师。这里是我用代码搭起的一小片天空。</p>
+      <p>点一下夜空，送小羊和猫一颗流星。轻触它们，就能看见各自的星座。</p>
+      <div class="guidance">
+        <span>切换场景</span>
+        <span class="keys"><kbd>←</kbd><kbd>→</kbd> 或上下滑动</span>
+      </div>
+      <div class="guidance">
+        <span>播放 / 暂停</span>
+        <span class="keys"><kbd>Space</kbd> 或轻触播放键</span>
+      </div>
+      <label class="motion">减少动态效果<input id="reduce" type="checkbox" role="switch" /></label>
+    </dialog>
+    <noscript>开启 JavaScript，即可和小羊、小猫一起看流星。</noscript>
+  </body>
+</html>

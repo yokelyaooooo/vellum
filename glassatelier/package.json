@@ -1,0 +1,33 @@
+{
+  "name": "glassatelier",
+  "version": "1.0.0",
+  "description": "Interactive Apple iOS 26 / macOS Tahoe Liquid Glass Component Playground & Code Exporter — CSS, Tailwind v4, React + Framer Motion, and SwiftUI .glassEffect().",
+  "type": "module",
+  "license": "MIT",
+  "author": "YokelYao",
+  "homepage": "https://yokelyaooooo.github.io/glassatelier/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yokelyaooooo/glassatelier.git"
+  },
+  "keywords": [
+    "liquid-glass",
+    "ios-26",
+    "macos-tahoe",
+    "glassmorphism",
+    "swiftui",
+    "glassEffect",
+    "tailwindcss",
+    "css",
+    "framer-motion",
+    "design-system",
+    "ui-playground"
+  ],
+  "scripts": {
+    "test": "node --test test/glassatelier.test.mjs",
+    "serve": "npx --yes serve . -l 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

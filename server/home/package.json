@@ -1,0 +1,19 @@
+{
+  "name": "yokel-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node tools/offline.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test && python tests/test_site.py",
+    "art": "python art/render.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

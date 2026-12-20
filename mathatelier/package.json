@@ -1,0 +1,30 @@
+{
+  "name": "mathatelier",
+  "version": "1.0.0",
+  "description": "Interactive explorable explanations playground for Fourier Epicycles, Transformer Self-Attention, Pathfinding Race, and Gradient Descent.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://yokelyaooooo.github.io/mathatelier/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yokelyaooooo/mathatelier.git"
+  },
+  "scripts": {
+    "test": "node --test test/mathatelier.test.mjs",
+    "serve": "npx --yes serve . -l 4173"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "math",
+    "visualization",
+    "fourier",
+    "transformer",
+    "self-attention",
+    "pathfinding",
+    "gradient-descent",
+    "explorable-explanations",
+    "canvas"
+  ]
+}

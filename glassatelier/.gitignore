@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.*
+__pycache__/
+*.pyc
+.playwright/
+test-results/
+playwright-report/

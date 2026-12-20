@@ -1,0 +1,30 @@
+{
+  "name": "velvetnote",
+  "version": "1.0.0",
+  "description": "A whisper-quiet, local-first Notion x ChatGPT workspace and block canvas with zero dependencies.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/velvetnote.test.mjs"
+  },
+  "keywords": [
+    "notes",
+    "workspace",
+    "block-editor",
+    "local-first",
+    "markdown",
+    "kanban",
+    "productivity",
+    "notion",
+    "offline"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yokelyaooooo/velvetnote.git"
+  },
+  "homepage": "https://yokelyaooooo.github.io/velvetnote/",
+  "engines": {
+    "node": ">=18"
+  }
+}

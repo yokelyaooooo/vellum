@@ -1,0 +1,142 @@
+{
+  "snapshots": [
+    {
+      "date": "2026-12-20",
+      "timestamp": "2026-12-20T15:08:00.209Z",
+      "totalStars": 0,
+      "totalDelta": 0,
+      "totalForks": 0,
+      "totalPrs": 0,
+      "totalIssues": 0,
+      "targetTotalStars": 10000,
+      "repos": [
+        {
+          "name": "ctxpulse",
+          "track": "dev",
+          "trackLabel": "开发 (Dev)",
+          "tagline": "Vitals & security X-ray for AI coding agents",
+          "url": "https://github.com/yokelyaooooo/ctxpulse",
+          "published": true,
+          "stars": 0,
+          "forks": 0,
+          "openPrs": 0,
+          "openIssues": 0,
+          "ciConclusion": "success",
+          "pushedAt": "2026-12-20T14:34:25Z",
+          "deltaStars": 0,
+          "lastGainDate": "2026-12-20",
+          "staleDays": 0,
+          "advice": {
+            "action": "LAUNCH_MONITOR",
+            "note": "Newly launched — distribute via Show HN / X / Reddit / V2EX / awesome-lists and monitor tomorrow's delta."
+          }
+        },
+        {
+          "name": "prstoryboard",
+          "track": "dev",
+          "trackLabel": "开发 (Dev)",
+          "tagline": "Turn any git diff or PR into an interactive visual storyboard",
+          "url": "https://github.com/yokelyaooooo/prstoryboard",
+          "published": true,
+          "stars": 0,
+          "forks": 0,
+          "openPrs": 0,
+          "openIssues": 0,
+          "ciConclusion": "success",
+          "pushedAt": "2026-12-20T15:05:46Z",
+          "deltaStars": 0,
+          "lastGainDate": "2026-12-20",
+          "staleDays": 0,
+          "advice": {
+            "action": "LAUNCH_MONITOR",
+            "note": "Newly launched — distribute via Show HN / X / Reddit / V2EX / awesome-lists and monitor tomorrow's delta."
+          }
+        },
+        {
+          "name": "fsrsdeck",
+          "track": "learning",
+          "trackLabel": "学习 (Learning)",
+          "tagline": "Markdown notes to FSRS spaced-repetition & knowledge graph studio",
+          "url": "https://github.com/yokelyaooooo/fsrsdeck",
+          "published": true,
+          "stars": 0,
+          "forks": 0,
+          "openPrs": 0,
+          "openIssues": 0,
+          "ciConclusion": "success",
+          "pushedAt": "2026-12-20T15:04:46Z",
+          "deltaStars": 0,
+          "lastGainDate": "2026-12-20",
+          "staleDays": 0,
+          "advice": {
+            "action": "LAUNCH_MONITOR",
+            "note": "Newly launched — distribute via Show HN / X / Reddit / V2EX / awesome-lists and monitor tomorrow's delta."
+          }
+        },
+        {
+          "name": "billxray",
+          "track": "life",
+          "trackLabel": "生活 (Life)",
+          "tagline": "100% offline personal subscription & recurring-charge X-ray",
+          "url": "https://github.com/yokelyaooooo/billxray",
+          "published": true,
+          "stars": 0,
+          "forks": 0,
+          "openPrs": 0,
+          "openIssues": 0,
+          "ciConclusion": "success",
+          "pushedAt": "2026-12-20T15:02:57Z",
+          "deltaStars": 0,
+          "lastGainDate": "2026-12-20",
+          "staleDays": 0,
+          "advice": {
+            "action": "LAUNCH_MONITOR",
+            "note": "Newly launched — distribute via Show HN / X / Reddit / V2EX / awesome-lists and monitor tomorrow's delta."
+          }
+        },
+        {
+          "name": "deckxray",
+          "track": "office",
+          "trackLabel": "办公 (Office)",
+          "tagline": "Executive Markdown slide studio + presentation quality linter",
+          "url": "https://github.com/yokelyaooooo/deckxray",
+          "published": true,
+          "stars": 0,
+          "forks": 0,
+          "openPrs": 0,
+          "openIssues": 0,
+          "ciConclusion": "success",
+          "pushedAt": "2026-12-20T15:04:03Z",
+          "deltaStars": 0,
+          "lastGainDate": "2026-12-20",
+          "staleDays": 0,
+          "advice": {
+            "action": "LAUNCH_MONITOR",
+            "note": "Newly launched — distribute via Show HN / X / Reddit / V2EX / awesome-lists and monitor tomorrow's delta."
+          }
+        },
+        {
+          "name": "bibxray",
+          "track": "research",
+          "trackLabel": "科研 (Research)",
+          "tagline": "Academic citation integrity, retraction check & literature gap X-ray",
+          "url": "https://github.com/yokelyaooooo/bibxray",
+          "published": true,
+          "stars": 0,
+          "forks": 0,
+          "openPrs": 0,
+          "openIssues": 0,
+          "ciConclusion": "success",
+          "pushedAt": "2026-12-20T15:05:29Z",
+          "deltaStars": 0,
+          "lastGainDate": "2026-12-20",
+          "staleDays": 0,
+          "advice": {
+            "action": "LAUNCH_MONITOR",
+            "note": "Newly launched — distribute via Show HN / X / Reddit / V2EX / awesome-lists and monitor tomorrow's delta."
+          }
+        }
+      ]
+    }
+  ]
+}

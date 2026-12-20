@@ -1,0 +1,31 @@
+{
+  "name": "hushspace",
+  "version": "1.0.0",
+  "description": "Apple iOS 26 / macOS Tahoe Liquid Glass spatial focus studio and offline procedural Web Audio soundscape mixer.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "homepage": "https://yokelyaooooo.github.io/hushspace/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yokelyaooooo/hushspace.git"
+  },
+  "keywords": [
+    "focus-timer",
+    "soundscape",
+    "web-audio-api",
+    "liquid-glass",
+    "ambient",
+    "binaural-beats",
+    "breathing",
+    "offline-first",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "test": "node --test test/hushspace.test.mjs",
+    "check": "node --check js/state.js && node --check js/audio-engine.js && node --check js/scenes.js && node --check js/app.js && node --test test/hushspace.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

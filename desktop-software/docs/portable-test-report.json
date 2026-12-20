@@ -1,0 +1,8 @@
+{
+  "launcher": "Qijian-Portable-0.1.0-x64.exe",
+  "startup": "passed",
+  "sampleFiles": 3,
+  "persisted": true,
+  "cleanExitCode": 0,
+  "method": "Real portable self-extraction and child app startup; isolated data directory; UI and on-disk state checked"
+}

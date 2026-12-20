@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-surface="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>glassatelier — iOS 26 &amp; macOS Tahoe Liquid Glass Playground</title>
+    <meta
+      name="description"
+      content="Tune real refractive Liquid Glass physics over lush wallpapers, preview 12 iconic iOS 26 / macOS Tahoe components live, and copy production-ready CSS, Tailwind v4, React + Framer Motion, or SwiftUI .glassEffect() code."
+    />
+    <meta name="theme-color" content="#0b1830" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2374e0ff'/%3E%3Cstop offset='0.52' stop-color='%233382e8'/%3E%3Cstop offset='1' stop-color='%23f29a68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%230c182e'/%3E%3Cpath d='M16 5l9 5.2v11.6L16 27l-9-5.2V10.2L16 5z' fill='url(%23g)' fill-opacity='0.88' stroke='%23ffffff' stroke-opacity='0.72' stroke-width='1.2'/%3E%3Cpath d='M16 16l9-5.8M16 16v11M16 16L7 10.2' stroke='%23ffffff' stroke-opacity='0.65' stroke-width='1.1'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- Real optical SVG refraction distortion filter -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter
+          id="liquid-refraction"
+          x="-12%"
+          y="-12%"
+          width="124%"
+          height="124%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            id="refract-turbulence"
+            type="fractalNoise"
+            baseFrequency="0.008 0.011"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feGaussianBlur
+            in="noise"
+            stdDeviation="2.6"
+            result="softNoise"
+          />
+          <feDisplacementMap
+            id="refract-map"
+            in="SourceGraphic"
+            in2="softNoise"
+            scale="18"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Full-bleed procedural wallpaper layer -->
+    <canvas id="wallpaper-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- Top Floating Glass Bar -->
+      <header class="topbar">
+        <div class="lg-surface topbar-group brand-pill">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.8l8 4.6v9.2L12 21.2l-8-4.6V7.4L12 2.8z"
+                fill="url(#brandCube)"
+                stroke="rgba(255,255,255,0.85)"
+                stroke-width="1.3"
+              />
+              <path
+                d="M12 12l8-4.6M12 12v9.2M12 12L4 7.4"
+                stroke="rgba(255,255,255,0.72)"
+                stroke-width="1.1"
+              />
+              <defs>
+                <linearGradient id="brandCube" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8be6ff" />
+                  <stop offset="0.55" stop-color="#3c8cf0" />
+                  <stop offset="1" stop-color="#f2a270" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">glassatelier</span>
+          <span class="brand-tag">iOS 26 · Tahoe</span>
+        </div>
+
+        <div class="lg-surface topbar-group wallpaper-bar" role="group" aria-label="Wallpapers">
+          <div id="wallpaper-swatches" class="swatch-row"></div>
+          <span id="wallpaper-label" class="wallpaper-name">Tahoe Dusk</span>
+        </div>
+
+        <div class="lg-surface topbar-group action-bar">
+          <button
+            type="button"
+            id="surface-toggle"
+            class="tb-icon-btn"
+            title="Cycle surface polarity (Auto / Light / Dark)"
+            aria-label="Surface mode"
+          >
+            <span id="surface-mode-label">Auto</span>
+          </button>
+          <button
+            type="button"
+            id="btn-open-exporter"
+            class="tb-btn-primary"
+            aria-expanded="false"
+            aria-controls="exporter-drawer"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 6L3 10l4 4M13 6l4 4-4 4M11 4.5l-2 11" />
+            </svg>
+            <span>Export Code</span>
+          </button>
+          <button
+            type="button"
+            id="btn-toggle-inspector"
+            class="tb-icon-btn is-active"
+            aria-expanded="true"
+            aria-controls="inspector-panel"
+            title="Toggle Physics Inspector (I)"
+            aria-label="Toggle Physics Inspector"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <rect x="2.8" y="3.5" width="14.4" height="13" rx="2.8" />
+              <path d="M12.2 3.5v13" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Component Gallery Pill Strip -->
+      <nav class="lg-surface gallery-strip" aria-label="Component Gallery">
+        <div id="component-tabs" class="gallery-tabs"></div>
+      </nav>
+
+      <!-- Interactive Preview Stage -->
+      <main id="stage-viewport" class="stage-viewport" aria-live="polite"></main>
+
+      <!-- Collapsible Floating Right Physics Inspector -->
+      <aside id="inspector-panel" class="lg-surface inspector" aria-label="Liquid Glass Physics Inspector">
+        <div class="inspector-head">
+          <div>
+            <h2>Material Physics</h2>
+            <p id="inspector-preset-name">Frosted Tahoe</p>
+          </div>
+          <button type="button" id="btn-reset" class="mini-ghost-btn" title="Reset physics (⌥R)">Reset</button>
+        </div>
+
+        <section class="inspector-section">
+          <div class="section-label">
+            <span>Presets</span>
+            <span id="surface-pill" class="micro-pill">Dark Glass</span>
+          </div>
+          <div id="preset-grid" class="preset-grid"></div>
+        </section>
+
+        <section class="inspector-section refraction-toggle-row">
+          <div>
+            <span class="toggle-title">Edge Refraction</span>
+            <span class="toggle-sub">SVG feDisplacementMap</span>
+          </div>
+          <button
+            type="button"
+            id="btn-refraction-toggle"
+            class="ios-switch is-on"
+            role="switch"
+            aria-checked="true"
+            aria-label="Toggle SVG edge refraction"
+          >
+            <span></span>
+          </button>
+        </section>
+
+        <section class="inspector-section sliders-group">
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-blur">Blur</label><output id="o-blur">22px</output></div>
+            <input id="s-blur" data-param="blur" type="range" min="0" max="64" step="1" value="22" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-opacity">Frost Opacity</label><output id="o-opacity">16%</output></div>
+            <input id="s-opacity" data-param="opacity" type="range" min="0" max="0.85" step="0.01" value="0.16" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-saturation">Saturation</label><output id="o-saturation">175%</output></div>
+            <input id="s-saturation" data-param="saturation" type="range" min="100" max="240" step="1" value="175" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-specular">Specular Rim</label><output id="o-specular">68%</output></div>
+            <input id="s-specular" data-param="specular" type="range" min="0" max="1" step="0.01" value="0.68" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-refraction">Refraction</label><output id="o-refraction">18</output></div>
+            <input id="s-refraction" data-param="refraction" type="range" min="0" max="60" step="1" value="18" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-radius">Border Radius</label><output id="o-radius">26px</output></div>
+            <input id="s-radius" data-param="radius" type="range" min="0" max="48" step="1" value="26" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-hue">Tint Hue</label><output id="o-hue">212°</output></div>
+            <input id="s-hue" class="hue-slider" data-param="hue" type="range" min="0" max="360" step="1" value="212" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-shadowDepth">Shadow Depth</label><output id="o-shadowDepth">54%</output></div>
+            <input id="s-shadowDepth" data-param="shadowDepth" type="range" min="0" max="1" step="0.01" value="0.54" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta"><label for="s-edgeAngle">Edge Angle</label><output id="o-edgeAngle">132°</output></div>
+            <input id="s-edgeAngle" data-param="edgeAngle" type="range" min="0" max="360" step="1" value="132" />
+          </div>
+        </section>
+
+        <footer class="inspector-foot">
+          <button type="button" id="btn-copy-css-quick" class="lg-pill-btn">Copy CSS</button>
+          <button type="button" id="btn-inspector-export" class="lg-pill-btn is-primary">Exporter</button>
+        </footer>
+      </aside>
+
+      <!-- Live Code Exporter Drawer -->
+      <section
+        id="exporter-drawer"
+        class="exporter-drawer"
+        aria-label="Code Exporter"
+        hidden
+      >
+        <div class="exporter-head">
+          <div id="export-tabs" class="export-tabs" role="tablist" aria-label="Export target"></div>
+          <div class="exporter-actions">
+            <span id="export-preset-badge" class="export-badge">Frosted Tahoe</span>
+            <button type="button" id="btn-copy-code" class="copy-code-btn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="7" width="9.5" height="9.5" rx="2" />
+                <path d="M13 7V5.2A1.7 1.7 0 0 0 11.3 3.5H5.2A1.7 1.7 0 0 0 3.5 5.2v6.1A1.7 1.7 0 0 0 5.2 13H7" />
+              </svg>
+              <span>Copy Code</span>
+            </button>
+            <button type="button" id="btn-close-exporter" class="close-drawer-btn" aria-label="Close code exporter">×</button>
+          </div>
+        </div>
+        <div class="code-viewport">
+          <pre><code id="code-output"></code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="lg-surface toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

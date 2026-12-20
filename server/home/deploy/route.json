@@ -1,0 +1,12 @@
+{
+  "name": "yokel-home",
+  "host": "yokel.pro",
+  "uris": ["/", "/_yokel/*"],
+  "methods": ["GET", "HEAD"],
+  "upstream": {
+    "type": "roundrobin",
+    "scheme": "http",
+    "pass_host": "pass",
+    "nodes": { "yokel-home:8080": 1 }
+  }
+}

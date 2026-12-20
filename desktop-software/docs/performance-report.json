@@ -1,0 +1,8 @@
+{
+  "platform": "win32",
+  "node": "v24.19.0",
+  "scenario": "20 files, 100 MiB total, same random 5 MiB payload in each file, local D drive; one run, not a benchmark average",
+  "addMs": 246,
+  "checkMs": 189,
+  "exportMs": 5090
+}

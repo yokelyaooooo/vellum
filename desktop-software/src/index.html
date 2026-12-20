@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>齐件 · 交付台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="notifications" aria-live="polite"></div>
+  <dialog id="modal"></dialog>
+  <div id="busy" hidden role="status" aria-live="polite"><div class="busy-box"><span class="spinner"></span><strong id="busy-label">正在处理…</strong><progress id="progress" max="100"></progress><button id="cancel" class="button secondary" hidden>取消导出</button><span class="muted small">正在处理文件，请稍候</span></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

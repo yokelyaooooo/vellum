@@ -1,0 +1,62 @@
+{
+  "owner": "yokelyaooooo",
+  "targetTotalStars": 10000,
+  "staleDaysBeforeReflect": 2,
+  "staleDaysBeforePivot": 7,
+  "repos": [
+    {
+      "name": "ctxpulse",
+      "track": "dev",
+      "trackLabel": "开发 (Dev)",
+      "tagline": "Vitals & security X-ray for AI coding agents",
+      "localDir": "d:/DevFiles/app-dev/ctxpulse",
+      "status": "active",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "name": "prstoryboard",
+      "track": "dev",
+      "trackLabel": "开发 (Dev)",
+      "tagline": "Turn any git diff or PR into an interactive visual storyboard",
+      "localDir": "d:/DevFiles/app-dev/prstoryboard",
+      "status": "building",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "name": "fsrsdeck",
+      "track": "learning",
+      "trackLabel": "学习 (Learning)",
+      "tagline": "Markdown notes to FSRS spaced-repetition & knowledge graph studio",
+      "localDir": "d:/DevFiles/app-dev/fsrsdeck",
+      "status": "building",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "name": "billxray",
+      "track": "life",
+      "trackLabel": "生活 (Life)",
+      "tagline": "100% offline personal subscription & recurring-charge X-ray",
+      "localDir": "d:/DevFiles/app-dev/billxray",
+      "status": "building",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "name": "deckxray",
+      "track": "office",
+      "trackLabel": "办公 (Office)",
+      "tagline": "Executive Markdown slide studio + presentation quality linter",
+      "localDir": "d:/DevFiles/app-dev/deckxray",
+      "status": "building",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "name": "bibxray",
+      "track": "research",
+      "trackLabel": "科研 (Research)",
+      "tagline": "Academic citation integrity, retraction check & literature gap X-ray",
+      "localDir": "d:/DevFiles/app-dev/bibxray",
+      "status": "building",
+      "createdAt": "2026-12-20"
+    }
+  ]
+}

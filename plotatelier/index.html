@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>plotatelier — Publication Figure Studio</title>
+  <meta name="description" content="Turn raw experimental CSV data into journal-ready multi-panel vector figures matching Nature, Science, Cell, and NeurIPS specs — live in your browser." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2314171c'/%3E%3Crect x='4.5' y='4.5' width='6.5' height='6.5' rx='1.5' fill='%23ffffff'/%3E%3Crect x='13' y='4.5' width='6.5' height='6.5' rx='1.5' fill='%234dbbd5'/%3E%3Crect x='4.5' y='13' width='6.5' height='6.5' rx='1.5' fill='%2300a087'/%3E%3Crect x='13' y='13' width='6.5' height='6.5' rx='1.5' fill='%23e64b35'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Floating Frosted-Glass Top Capsule Bar -->
+    <header class="topbar" role="banner">
+      <div class="glass-pill brand-pill">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+            <rect x="2" y="2" width="7" height="7" rx="1.6" fill="currentColor" />
+            <rect x="11" y="2" width="7" height="7" rx="1.6" fill="#3C5488" />
+            <rect x="2" y="11" width="7" height="7" rx="1.6" fill="#00A087" />
+            <rect x="11" y="11" width="7" height="7" rx="1.6" fill="#E64B35" />
+          </svg>
+        </div>
+        <span class="brand-name">plotatelier</span>
+        <span class="brand-divider"></span>
+        <select id="demo-select" class="compact-select" aria-label="Load demo dataset" title="Switch sample figure">
+          <option value="benchmark">Benchmark (n=42)</option>
+          <option value="atlas">Heatmap &amp; Curves</option>
+        </select>
+      </div>
+
+      <nav class="glass-pill toolbar-pill" aria-label="Figure formatting controls">
+        <div class="seg-group" id="journal-picker" role="group" aria-label="Journal preset">
+          <button type="button" data-journal="nature" class="seg-btn is-active">Nature</button>
+          <button type="button" data-journal="science" class="seg-btn">Science</button>
+          <button type="button" data-journal="cell" class="seg-btn">Cell</button>
+          <button type="button" data-journal="neurips" class="seg-btn">NeurIPS</button>
+        </div>
+
+        <span class="pill-sep"></span>
+
+        <div class="palette-dropdown">
+          <button type="button" id="palette-trigger" class="tool-btn palette-trigger" aria-haspopup="menu" aria-expanded="false" title="Color palette">
+            <span class="swatch-row" id="palette-trigger-dots"></span>
+            <span id="palette-trigger-label">NPG</span>
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="palette-menu" class="popover-menu" role="menu" hidden></div>
+        </div>
+
+        <span class="pill-sep"></span>
+
+        <div class="seg-group layout-group" id="layout-picker" role="group" aria-label="Grid layout">
+          <button type="button" data-layout="2x2" class="seg-btn is-active" title="2×2 Grid" aria-label="2 by 2 grid">
+            <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="5.2" height="5.2" rx="1"/><rect x="7.8" y="1" width="5.2" height="5.2" rx="1"/><rect x="1" y="7.8" width="5.2" height="5.2" rx="1"/><rect x="7.8" y="7.8" width="5.2" height="5.2" rx="1"/></svg>
+            <span>2×2</span>
+          </button>
+          <button type="button" data-layout="1x3" class="seg-btn" title="1×3 Row" aria-label="1 by 3 grid">
+            <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="0.8" y="2.2" width="3.4" height="9.6" rx="0.9"/><rect x="5.3" y="2.2" width="3.4" height="9.6" rx="0.9"/><rect x="9.8" y="2.2" width="3.4" height="9.6" rx="0.9"/></svg>
+            <span>1×3</span>
+          </button>
+          <button type="button" data-layout="2x1" class="seg-btn" title="Vertical stack" aria-label="2 by 1 stack">
+            <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="1.2" y="1.4" width="11.6" height="4.8" rx="1"/><rect x="1.2" y="7.8" width="11.6" height="4.8" rx="1"/></svg>
+            <span>2×1</span>
+          </button>
+          <button type="button" data-layout="1+2" class="seg-btn" title="Hero + 2 stacked" aria-label="1 plus 2 layout">
+            <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6.2" height="12" rx="1"/><rect x="8.6" y="1" width="4.4" height="5.2" rx="1"/><rect x="8.6" y="7.8" width="4.4" height="5.2" rx="1"/></svg>
+            <span>1+2</span>
+          </button>
+        </div>
+
+        <span class="pill-sep"></span>
+
+        <button type="button" id="add-panel-btn" class="tool-btn" title="Add figure panel">
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Panel</span>
+        </button>
+      </nav>
+
+      <div class="glass-pill actions-pill">
+        <button type="button" id="cvd-quick-btn" class="icon-btn" title="Toggle Deuteranopia colorblind preview" aria-label="Toggle colorblind preview" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.8 9C3.4 5.8 6 4.2 9 4.2C12 4.2 14.6 5.8 16.2 9C14.6 12.2 12 13.8 9 13.8C6 13.8 3.4 12.2 1.8 9Z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.3" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <button type="button" id="theme-toggle-btn" class="icon-btn" title="Toggle light / dark studio" aria-label="Toggle light or dark studio">
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 2.2V3.8M9 14.2V15.8M2.2 9H3.8M14.2 9H15.8M4.2 4.2L5.3 5.3M12.7 12.7L13.8 13.8M13.8 4.2L12.7 5.3M5.3 12.7L4.2 13.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="export-open-btn" class="primary-btn">
+          <span>Export</span>
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.2V9M7 9L4.2 6.2M7 9L9.8 6.2M2.5 11.4H11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Workspace -->
+    <div class="workspace">
+      <!-- Left Panel & CSV Inspector -->
+      <aside class="inspector inspector-left" aria-label="Panels and CSV editor">
+        <div class="inspector-section">
+          <div class="section-head">
+            <span class="section-label">Artboard</span>
+            <div class="mini-seg" id="artboard-picker" role="group" aria-label="Artboard width">
+              <button type="button" data-artboard="single" class="mini-seg-btn">89mm</button>
+              <button type="button" data-artboard="double" class="mini-seg-btn is-active">183mm</button>
+              <button type="button" data-artboard="slide" class="mini-seg-btn">16:10</button>
+            </div>
+          </div>
+          <div class="section-head" style="margin-top:10px;margin-bottom:6px">
+            <span class="section-label">Panels</span>
+            <span class="section-meta" id="panel-count-label">4 panels</span>
+          </div>
+          <div id="panel-list" class="panel-list" role="listbox" aria-label="Figure panels"></div>
+        </div>
+
+        <div class="inspector-divider"></div>
+
+        <div class="inspector-section inspector-editor-grow">
+          <div class="section-head">
+            <span class="section-label" id="selected-panel-heading">Panel a</span>
+            <span class="status-badge" id="csv-status-badge">Valid CSV</span>
+          </div>
+
+          <label class="field-label">
+            <span>Chart type</span>
+            <select id="panel-type-select" class="field-control"></select>
+          </label>
+
+          <label class="field-label">
+            <span>Title</span>
+            <input id="panel-title-input" class="field-control" type="text" placeholder="Panel title" />
+          </label>
+
+          <div class="field-row-2">
+            <label class="field-label">
+              <span>X axis</span>
+              <input id="panel-xlabel-input" class="field-control" type="text" placeholder="X label" />
+            </label>
+            <label class="field-label">
+              <span>Y axis</span>
+              <input id="panel-ylabel-input" class="field-control" type="text" placeholder="Y label" />
+            </label>
+          </div>
+
+          <div class="csv-head">
+            <span class="field-label-text">Raw CSV Data</span>
+            <div class="csv-actions">
+              <label class="text-action" title="Import local .csv file">
+                Import
+                <input id="csv-file-input" type="file" accept=".csv,text/csv" hidden />
+              </label>
+              <button type="button" id="csv-sample-btn" class="text-action" title="Load sample CSV for this chart type">Sample</button>
+            </div>
+          </div>
+
+          <textarea id="panel-csv-input" class="csv-textarea" spellcheck="false" aria-label="Raw CSV data for selected panel"></textarea>
+        </div>
+      </aside>
+
+      <!-- Center Drafting Canvas -->
+      <main class="canvas-stage" id="canvas-stage" aria-label="Figure drafting canvas">
+        <div class="artboard-assembly" id="artboard-assembly">
+          <div class="artboard-meta">
+            <span class="artboard-title" id="artboard-meta-title">Fig. 1 — Spatial Multimodal Benchmark</span>
+            <span class="artboard-dims" id="artboard-meta-dims">183 × 119 mm · Nature</span>
+            <span class="artboard-cvd-pill" id="artboard-cvd-pill" hidden>Deuteranopia preview</span>
+          </div>
+
+          <div class="ruler-grid">
+            <div class="ruler-corner">mm</div>
+            <div class="ruler ruler-top" id="ruler-top" aria-hidden="true"></div>
+            <div class="ruler ruler-left" id="ruler-left" aria-hidden="true"></div>
+            <div class="artboard-frame" id="artboard-frame">
+              <div id="figure-host" class="figure-host"></div>
+              <div id="selection-ring" class="selection-ring" aria-hidden="true">
+                <span class="sel-tag" id="selection-tag">a</span>
+                <i class="handle tl"></i><i class="handle tr"></i>
+                <i class="handle bl"></i><i class="handle br"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Canvas Status / Zoom Capsule -->
+        <div class="canvas-hud glass-pill">
+          <span class="hud-stats" id="hud-stats">R² = 0.89 · AUC 0.94</span>
+          <span class="pill-sep"></span>
+          <button type="button" id="undo-btn" class="hud-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+          <button type="button" id="redo-btn" class="hud-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>↷</button>
+          <span class="pill-sep"></span>
+          <button type="button" id="zoom-out-btn" class="hud-btn" title="Zoom out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-fit-btn" class="hud-btn hud-zoom-label" title="Reset zoom">100%</button>
+          <button type="button" id="zoom-in-btn" class="hud-btn" title="Zoom in" aria-label="Zoom in">+</button>
+        </div>
+      </main>
+
+      <!-- Right Properties Pill -->
+      <aside class="inspector inspector-right" aria-label="Style and accessibility properties">
+        <div class="inspector-section">
+          <div class="section-head">
+            <span class="section-label">Palette</span>
+            <span class="section-meta" id="palette-badge-meta">Journal</span>
+          </div>
+          <div id="palette-swatches-panel" class="palette-card-list"></div>
+        </div>
+
+        <div class="inspector-divider"></div>
+
+        <div class="inspector-section">
+          <span class="section-label">Typography</span>
+          <div class="prop-row">
+            <span class="prop-name">Typeface</span>
+            <div class="mini-seg" id="font-mode-picker">
+              <button type="button" data-font="auto" class="mini-seg-btn is-active">Auto</button>
+              <button type="button" data-font="sans" class="mini-seg-btn">Sans</button>
+              <button type="button" data-font="serif" class="mini-seg-btn">Serif</button>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-name">Scale</span>
+            <div class="range-wrap">
+              <input id="font-scale-range" type="range" min="0.86" max="1.18" step="0.02" value="1" aria-label="Font size scale" />
+              <span class="range-val" id="font-scale-val">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-divider"></div>
+
+        <div class="inspector-section">
+          <span class="section-label">Axes &amp; Framing</span>
+          <div class="prop-row">
+            <span class="prop-name">Ticks</span>
+            <div class="mini-seg" id="tick-dir-picker">
+              <button type="button" data-tick="out" class="mini-seg-btn is-active">Out</button>
+              <button type="button" data-tick="in" class="mini-seg-btn">In</button>
+              <button type="button" data-tick="none" class="mini-seg-btn">Off</button>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-name">Legend</span>
+            <select id="legend-pos-select" class="prop-select" aria-label="Legend position">
+              <option value="top">Top inline</option>
+              <option value="bottom">Bottom</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </div>
+          <label class="toggle-row">
+            <span>Gridlines</span>
+            <input type="checkbox" id="toggle-gridlines" class="switch-input" />
+            <span class="switch-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Box frame</span>
+            <input type="checkbox" id="toggle-boxframe" class="switch-input" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="inspector-divider"></div>
+
+        <div class="inspector-section">
+          <span class="section-label">Statistics</span>
+          <div class="prop-row">
+            <span class="prop-name">Error bar</span>
+            <div class="mini-seg" id="error-mode-picker">
+              <button type="button" data-err="sd" class="mini-seg-btn is-active">SD</button>
+              <button type="button" data-err="sem" class="mini-seg-btn">SEM</button>
+              <button type="button" data-err="ci95" class="mini-seg-btn">95%CI</button>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span>Data dots overlay</span>
+            <input type="checkbox" id="toggle-dots" class="switch-input" checked />
+            <span class="switch-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Sig. brackets (*, **)</span>
+            <input type="checkbox" id="toggle-sig" class="switch-input" checked />
+            <span class="switch-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>95% CI / SD band</span>
+            <input type="checkbox" id="toggle-band" class="switch-input" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="inspector-divider"></div>
+
+        <div class="inspector-section">
+          <div class="section-head">
+            <span class="section-label">Colorblind Preview</span>
+            <span class="section-meta" id="cvd-meta">Normal</span>
+          </div>
+          <div class="cvd-grid" id="cvd-picker" role="group" aria-label="Color vision deficiency simulation">
+            <button type="button" data-cvd="none" class="cvd-btn is-active">Off</button>
+            <button type="button" data-cvd="deuteranopia" class="cvd-btn">Deut.</button>
+            <button type="button" data-cvd="protanopia" class="cvd-btn">Prot.</button>
+            <button type="button" data-cvd="tritanopia" class="cvd-btn">Trit.</button>
+          </div>
+          <p class="prop-hint">Real-time SVG <code>feColorMatrix</code> preview. Exports keep original colors unless enabled.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="export-modal-title">Export publication figure</h2>
+          <p class="modal-sub" id="export-meta-summary">Vector SVG · 300-DPI PNG · LaTeX figure snippet</p>
+        </div>
+        <button type="button" id="export-close-btn" class="icon-btn" aria-label="Close export modal">✕</button>
+      </div>
+
+      <div class="export-preview-strip" id="export-preview-strip"></div>
+
+      <div class="export-actions-grid">
+        <button type="button" id="btn-export-svg" class="export-action-card">
+          <span class="export-kind">SVG</span>
+          <strong>Vector artwork</strong>
+          <small>Illustrator · Inkscape · Overleaf</small>
+        </button>
+        <button type="button" id="btn-export-png" class="export-action-card">
+          <span class="export-kind">PNG</span>
+          <strong>300 DPI print raster</strong>
+          <small id="png-dims-label">2161 × 1407 px</small>
+        </button>
+      </div>
+
+      <label class="toggle-row export-cvd-toggle">
+        <span>Bake current colorblind preview filter into export</span>
+        <input type="checkbox" id="export-include-cvd" class="switch-input" />
+        <span class="switch-track"></span>
+      </label>
+
+      <div class="latex-block">
+        <div class="latex-head">
+          <span>LaTeX snippet</span>
+          <button type="button" id="btn-copy-latex" class="text-action">Copy snippet</button>
+        </div>
+        <pre id="latex-output" class="latex-code"></pre>
+      </div>
+
+      <p class="modal-toast" id="export-toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

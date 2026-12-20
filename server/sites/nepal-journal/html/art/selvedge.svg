@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="216" viewBox="0 0 40 216" fill="none">
+  <path stroke="#a27645" stroke-width="1.5" d="M2 0v216M38 0v216"/>
+  <path stroke="#e0b979" stroke-dasharray="3 3" stroke-width="1.5" d="M6 0v216M34 0v216"/>
+  <g id="half">
+    <path stroke="#c9955d" stroke-width="1.5" d="M20 0v20m-6 1 6 7 6-7m-12 8 6 7 6-7"/>
+    <path fill="#a55236" stroke="#e0b979" stroke-width="1.6" d="M17 48h6v5h4v3h4v6h-4v3h-4v5h-6v-5h-4v-3H9v-6h4v-3h4z"/>
+    <path fill="#ffe6af" d="m20 53 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
+    <path stroke="#d8a65d" stroke-width="1.5" d="M15 78l5-6 5 6m-5 5v9m-9 16 9-12 9 12"/>
+    <path fill="#e7be77" d="m20 102 4 6h-8z"/>
+  </g>
+  <use href="#half" transform="translate(0 216) scale(1 -1)"/>
+</svg>
