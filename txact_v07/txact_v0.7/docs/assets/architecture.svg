@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="440" rx="18" fill="#0f172a"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="40" y="42" fill="#f8fafc" font-size="22" font-weight="700">TxAct v0.3 Architecture — MVCC Causal Graph + 3-Tier Gates + Distillation Loop</text>
+    <text x="40" y="64" fill="#94a3b8" font-size="13">Every failed speculative branch aborts inside an isolated CoW snapshot so aborted context never pollutes prefix cache P₀.</text>
+
+    <!-- Column 1: Hybrid Router -->
+    <rect x="40" y="96" width="210" height="230" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="145" y="124" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">1 · Hybrid Router</text>
+    <rect x="58" y="144" width="174" height="52" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="145" y="166" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Local GPU Tier</text>
+    <text x="145" y="184" text-anchor="middle" fill="#94a3b8" font-size="11">vLLM / Ollama (4×4090)</text>
+
+    <rect x="58" y="210" width="174" height="48" rx="8" fill="#0f172a" stroke="#64748b" stroke-opacity="0.5"/>
+    <text x="145" y="232" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Cloud Escalation</text>
+    <text x="145" y="248" text-anchor="middle" fill="#94a3b8" font-size="11">OpenAI / DeepSeek API</text>
+
+    <rect x="58" y="272" width="174" height="36" rx="8" fill="#0f172a" stroke="#475569"/>
+    <text x="145" y="295" text-anchor="middle" fill="#94a3b8" font-size="11">Offline Mock Backend</text>
+
+    <!-- Column 2: MVCC Causal Graph -->
+    <rect x="290" y="96" width="270" height="230" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="425" y="124" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">2 · MVCC CoW Snapshots</text>
+    <rect x="312" y="146" width="226" height="44" rx="8" fill="#450a0a" stroke="#ef4444"/>
+    <text x="425" y="172" text-anchor="middle" fill="#fca5a5" font-size="12" font-family="monospace">Branch A · Syntax Error</text>
+    <rect x="312" y="202" width="226" height="44" rx="8" fill="#451a03" stroke="#f59e0b"/>
+    <text x="425" y="228" text-anchor="middle" fill="#fcd34d" font-size="12" font-family="monospace">Branch B · Secret Leak</text>
+    <rect x="312" y="258" width="226" height="44" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="425" y="284" text-anchor="middle" fill="#6ee7b7" font-size="12" font-family="monospace">Branch C · Clean Patch</text>
+
+    <!-- Column 3: 3-Tier Contract Gate -->
+    <rect x="600" y="96" width="220" height="230" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="710" y="124" text-anchor="middle" fill="#10b981" font-size="14" font-weight="700">3 · 3-Tier Contract Gate</text>
+    <rect x="620" y="146" width="180" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="710" y="172" text-anchor="middle" fill="#e2e8f0" font-size="12">Tier 1 · Syntax / AST</text>
+    <rect x="620" y="202" width="180" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="710" y="228" text-anchor="middle" fill="#e2e8f0" font-size="12">Tier 2 · Runtime / Tests</text>
+    <rect x="620" y="258" width="180" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="710" y="284" text-anchor="middle" fill="#e2e8f0" font-size="12">Tier 3 · Policy / Secrets</text>
+
+    <!-- Column 4: Outputs -->
+    <rect x="860" y="96" width="200" height="106" rx="14" fill="#064e3b" fill-opacity="0.55" stroke="#10b981"/>
+    <text x="960" y="128" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">Atomic COMMIT</text>
+    <text x="960" y="152" text-anchor="middle" fill="#d1fae5" font-size="12">HEAD → winner</text>
+    <text x="960" y="174" text-anchor="middle" fill="#a7f3d0" font-size="11">Prefix Δ keeps 93.8% hit</text>
+
+    <rect x="860" y="220" width="200" height="106" rx="14" fill="#0c4a6e" fill-opacity="0.6" stroke="#38bdf8"/>
+    <text x="960" y="252" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">DPO / LoRA Sink</text>
+    <text x="960" y="276" text-anchor="middle" fill="#e0f2fe" font-size="12">(chosen, rejected) JSONL</text>
+    <text x="960" y="298" text-anchor="middle" fill="#bae6fd" font-size="11">Zero-label distillation</text>
+
+    <!-- Arrows -->
+    <line x1="250" y1="210" x2="288" y2="210" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="560" y1="210" x2="598" y2="210" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M 820 175 L 858 150" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arG)"/>
+    <path d="M 820 250 L 858 272" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arB)"/>
+
+    <!-- Feedback loop -->
+    <path d="M 960 326 L 960 378 L 145 378 L 145 328" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arB)"/>
+    <rect x="380" y="362" width="340" height="30" rx="15" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="550" y="381" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="600">Self-Compounding Loop: LoRA raises local solve rate p_L</text>
+
+    <!-- Bottom interface strip -->
+    <text x="40" y="420" fill="#64748b" font-size="12">Interfaces:  python -m txact demo  ·  txact tui (curses)  ·  txact gui (REST/SSE)  ·  txact bench (TxBench)  ·  MCP Plugin Registry</text>
+  </g>
+</svg>

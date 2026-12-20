@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/txact-core",
+    "crates/txact-tui",
+]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["yokelyaooooo <2521800398@qq.com>"]
+repository = "https://github.com/yokelyaooooo/txact"

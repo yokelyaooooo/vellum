@@ -1,0 +1,10 @@
+[package]
+name = "txact-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+txact-core = { path = "../txact-core" }
+ratatui = "0.29"
+crossterm = "0.28"

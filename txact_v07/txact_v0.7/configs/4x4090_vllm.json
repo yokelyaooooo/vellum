@@ -1,0 +1,40 @@
+{
+  "cluster_profile": "4x_rtx_4090_96gb_vram",
+  "draft_speculative_node": {
+    "engine": "vllm",
+    "gpus": "0,1",
+    "tensor_parallel_size": 2,
+    "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "base_url": "http://127.0.0.1:8001/v1",
+    "api_key_env": "LOCAL_VLLM_KEY",
+    "max_model_len": 16384,
+    "enable_prefix_caching": true,
+    "role": "Fast parallel speculative branch proposer (3 branches/turn)"
+  },
+  "verifier_coder_node": {
+    "engine": "vllm",
+    "gpus": "2,3",
+    "tensor_parallel_size": 2,
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "base_url": "http://127.0.0.1:8002/v1",
+    "api_key_env": "LOCAL_VLLM_KEY",
+    "max_model_len": 16384,
+    "enable_prefix_caching": true,
+    "role": "Local strong escalation before hitting paid cloud APIs"
+  },
+  "cloud_escalation": {
+    "engine": "openai_compat",
+    "model": "deepseek-reasoner",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "role": "Final fallback only when local 3-tier contract gates fail"
+  },
+  "ollama_alternative": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "deepseek-r1:14b"
+  },
+  "sglang_alternative": {
+    "base_url": "http://127.0.0.1:30000/v1",
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct"
+  }
+}
